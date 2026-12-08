@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#14161f">
 <title>Pixlfy</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
     --well: #0b0d13;
     --signal: #ff5a36;
     --header-h: calc(56px + env(safe-area-inset-top, 0px));
-    --bar-h: calc(110px + env(safe-area-inset-bottom, 0px));
+    --bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
     --font: "Pixelify Sans", "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
   }
@@ -291,7 +291,10 @@
     display: none;
     align-items: center;
     gap: 8px;
-    max-width: 240px;
+    padding: 3px 4px 3px 3px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    max-width: 220px;
     min-width: 0;
   }
 
@@ -309,27 +312,21 @@
   .source-meta { flex: 1; min-width: 0; }
 
   .source-name {
-    font-size: 14px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .source-dims {
-    margin-top: 2px;
-    font-size: 12px;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-
   .clear-btn {
-    width: 32px;
-    height: 32px;
+    width: 22px;
+    height: 22px;
     background: transparent;
     border: none;
     color: var(--muted);
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1;
     flex-shrink: 0;
   }
@@ -362,17 +359,38 @@
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 500;
-    min-height: 36px;
+    min-height: 38px;
     padding: 6px 4px;
-    transition: color 0.12s, background 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: color 0.12s, background 0.12s, box-shadow 0.12s;
   }
 
+  .seg.seg-4 .seg-btn {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 48px;
+    padding: 7px 4px;
+    font-size: 10px;
+  }
+
+  .seg-icon {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    opacity: 0.72;
+  }
+
+  .seg-btn.active .seg-icon { opacity: 1; }
+
   .preset-btn:last-child, .seg-btn:last-child { border-right: none; }
-  .preset-btn:hover, .seg-btn:hover { color: var(--ink); background: var(--field); }
+  .preset-btn:hover, .seg-btn:hover { color: var(--ink); background: rgba(244, 240, 230, 0.04); }
   .preset-btn.active, .seg-btn.active {
-    background: var(--ink);
-    color: #12141c;
-    box-shadow: inset 0 -2px 0 var(--signal);
+    background: #202638;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink), inset 0 -2px 0 var(--signal);
   }
 
   .field { margin-bottom: 13px; }
@@ -406,31 +424,40 @@
   }
 
   input[type="range"]::-webkit-slider-runnable-track {
-    height: 2px;
-    background: linear-gradient(to right, var(--ink) var(--pct), var(--line-strong) var(--pct));
+    height: 4px;
+    background:
+      linear-gradient(to right, var(--ink) var(--pct), transparent var(--pct)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 2px, transparent 2px 10px);
   }
 
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     margin-top: -5px;
     background: var(--ink);
-    border: none;
+    border: 2px solid var(--field);
+    outline: 1px solid var(--ink);
   }
 
-  input[type="range"]::-webkit-slider-thumb:hover { background: var(--signal); }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    background: var(--signal);
+    outline-color: var(--signal);
+  }
 
   input[type="range"]::-moz-range-track {
-    height: 2px;
+    height: 4px;
     border: none;
-    background: linear-gradient(to right, var(--ink) var(--pct), var(--line-strong) var(--pct));
+    background:
+      linear-gradient(to right, var(--ink) var(--pct), transparent var(--pct)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 2px, transparent 2px 10px);
   }
 
   input[type="range"]::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
-    border: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--field);
+    outline: 1px solid var(--ink);
     border-radius: 0;
     background: var(--ink);
   }
@@ -450,86 +477,42 @@
 
   select:hover, select:focus { border-color: var(--ink); }
 
-  .forge-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .btn-forge {
-    flex: 1;
-    height: 44px;
-    background: var(--ink);
-    color: #14161f;
-    border: 2px solid #14161f;
-    box-shadow: 3px 3px 0 #07080c;
-    font-weight: 500;
-    font-size: 16px;
-  }
-
-  .btn-forge:hover:not(:disabled) { background: #fffaf0; }
-  .btn-forge:active:not(:disabled) {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 #07080c;
-  }
-  .btn-forge:disabled, .btn-ghost:disabled { opacity: 0.35; }
-
-  .live-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-
-  .auto-label { font-size: 13px; color: var(--muted); }
-
-  .switch {
-    position: relative;
-    width: 40px;
-    height: 22px;
-    display: inline-block;
-  }
-
-  .switch input {
-    position: absolute;
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    cursor: pointer;
-  }
-
-  .switch-track {
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--line-strong);
-    background: var(--paper);
-    pointer-events: none;
-  }
-
-  .switch-track::after {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    left: 3px;
-    top: 3px;
-    background: var(--muted);
-  }
-
-  .switch input:checked + .switch-track { border-color: var(--ink); background: var(--ink); }
-  .switch input:checked + .switch-track::after {
-    transform: translateX(18px);
-    background: #14161f;
+  .btn-ghost:disabled {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--line);
+    opacity: 0.45;
   }
 
   .export-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 8px;
+  }
+
+  .btn-primary-export {
+    min-height: 40px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: 3px 3px 0 #07080c;
+    color: #12141c;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.12s;
+  }
+
+  .btn-primary-export:hover:not(:disabled) { background: #fffaf0; }
+  .btn-primary-export:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #07080c;
+  }
+  .btn-primary-export:disabled {
+    background: var(--paper);
+    color: var(--muted);
+    border-color: var(--line-strong);
+    box-shadow: none;
+    opacity: 0.55;
   }
 
   .btn-ghost {
@@ -556,6 +539,7 @@
   .progress-fill { height: 100%; width: 0; background: var(--signal); }
 
   .stage-wrap {
+    position: relative;
     min-width: 0;
     min-height: 0;
     display: flex;
@@ -789,11 +773,33 @@
     height: 28px;
     transform: translate(-50%, -50%);
     background: #f4f0e6;
-    color: #14161f;
-    font-size: 13px;
+    color: #12141c;
+    border: 2px solid #12141c;
+    font-family: var(--mono);
+    font-size: 12px;
     display: grid;
     place-items: center;
   }
+
+  .compare-tag {
+    position: absolute;
+    top: 8px;
+    padding: 3px 6px;
+    background: rgba(11, 13, 19, 0.86);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+    display: none;
+    z-index: 3;
+  }
+
+  .compare-tag.left { left: 8px; }
+  .compare-tag.right { right: 8px; }
+  .canvas-frame.is-splitting .compare-tag { display: block; }
 
   .palette-bar {
     display: none;
@@ -828,12 +834,20 @@
     border: none;
     padding: 0;
     cursor: pointer;
+    position: relative;
+    transition: transform 0.1s ease;
+  }
+
+  .swatch:hover {
+    transform: translateY(-2px);
+    outline: 1px solid var(--ink);
+    z-index: 2;
   }
 
   footer {
-    min-height: 52px;
+    min-height: 50px;
     padding: 0 20px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--line-strong);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -842,7 +856,57 @@
     background: var(--field);
   }
 
-  .footer-credit { font-size: 13px; color: var(--muted); }
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .footer-glyph {
+    display: grid;
+    grid-template-columns: repeat(2, 4px);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .footer-glyph span {
+    width: 4px;
+    height: 4px;
+    background: var(--line-strong);
+  }
+
+  .footer-glyph span:nth-child(1) { background: var(--ink); }
+  .footer-glyph span:nth-child(4) { background: var(--signal); }
+
+  .footer-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .footer-credit {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .footer-credit a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.12s, color 0.12s;
+  }
+
+  .footer-credit a:hover {
+    color: var(--signal);
+    border-color: var(--signal);
+  }
 
   .footer-right {
     display: flex;
@@ -850,7 +914,22 @@
     gap: 14px;
   }
 
-  .footer-note { font-size: 13px; color: var(--muted); }
+  .footer-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .footer-note::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: #26a69a;
+    flex-shrink: 0;
+  }
 
   .footer-links {
     display: inline-flex;
@@ -1219,9 +1298,18 @@
             <span class="field-label">Dither</span>
           </div>
           <div class="seg" role="group" aria-label="Dither">
-            <button class="seg-btn" type="button" data-dither="none" aria-pressed="false">None</button>
-            <button class="seg-btn" type="button" data-dither="ordered" aria-pressed="false">Ordered</button>
-            <button class="seg-btn active" type="button" data-dither="floyd" aria-pressed="true">Floyd</button>
+            <button class="seg-btn" type="button" data-dither="none" aria-pressed="false">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8"/></svg>
+              <span>None</span>
+            </button>
+            <button class="seg-btn" type="button" data-dither="ordered" aria-pressed="false">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="5" y="5" width="4" height="4"/></svg>
+              <span>Ordered</span>
+            </button>
+            <button class="seg-btn active" type="button" data-dither="floyd" aria-pressed="true">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="2" height="2"/><rect x="5" y="1" width="2" height="2"/><rect x="3" y="4" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="1" y="7" width="2" height="2"/><rect x="6" y="7" width="2" height="2"/></svg>
+              <span>Floyd</span>
+            </button>
           </div>
         </div>
 
@@ -1230,31 +1318,31 @@
             <span class="field-label">Shape</span>
           </div>
           <div class="seg seg-4" role="group" aria-label="Shape">
-            <button class="seg-btn" type="button" data-style="classic" aria-pressed="false">Square</button>
-            <button class="seg-btn active" type="button" data-style="grid" aria-pressed="true">Grid</button>
-            <button class="seg-btn" type="button" data-style="rounded" aria-pressed="false">Round</button>
-            <button class="seg-btn" type="button" data-style="circles" aria-pressed="false">Dots</button>
+            <button class="seg-btn" type="button" data-style="classic" aria-pressed="false">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8"/></svg>
+              <span>Square</span>
+            </button>
+            <button class="seg-btn active" type="button" data-style="grid" aria-pressed="true">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="3.5" height="3.5"/><rect x="5.5" y="1" width="3.5" height="3.5"/><rect x="1" y="5.5" width="3.5" height="3.5"/><rect x="5.5" y="5.5" width="3.5" height="3.5"/></svg>
+              <span>Grid</span>
+            </button>
+            <button class="seg-btn" type="button" data-style="rounded" aria-pressed="false">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2.5"/></svg>
+              <span>Round</span>
+            </button>
+            <button class="seg-btn" type="button" data-style="circles" aria-pressed="false">
+              <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="4"/></svg>
+              <span>Dots</span>
+            </button>
           </div>
         </div>
       </div>
       </div>
 
       <div class="inspector-block export-block">
-        <div class="forge-row">
-          <button class="btn-forge" id="convertBtn" type="button" disabled>Forge</button>
-          <label class="live-toggle">
-            <span class="auto-label">Live</span>
-            <span class="switch">
-              <input type="checkbox" id="autoUpdateToggle" checked aria-label="Update live">
-              <span class="switch-track"></span>
-            </span>
-          </label>
-        </div>
-
         <div class="export-row">
-          <button class="btn-ghost" id="downloadBtn" type="button" disabled>PNG</button>
-          <button class="btn-ghost" id="downloadScaledBtn" type="button" disabled>4× PNG</button>
-          <button class="btn-ghost" id="copyBtn" type="button" disabled>Copy</button>
+          <button class="btn-primary-export" id="downloadBtn" type="button" disabled>Download</button>
+          <button class="btn-ghost" id="downloadScaledBtn" type="button" disabled>Upscale</button>
         </div>
 
         <div class="progress-line" id="progressBar" aria-hidden="true">
@@ -1270,14 +1358,13 @@
             <img id="thumbPreview" class="thumb-preview" alt="">
             <div class="source-meta">
               <div class="source-name" id="sourceName">image.png</div>
-              <div class="source-dims" id="sourceDims">0 × 0</div>
             </div>
             <button class="clear-btn" id="clearSourceBtn" type="button" title="Remove picture" aria-label="Remove picture">×</button>
           </div>
           <div class="stage-meta" id="outputMeta">
             <span>Grid <strong id="metaGrid">—</strong></span>
             <span>Colors <strong id="metaColors">—</strong></span>
-            <span>Size <strong id="metaSize">—</strong></span>
+            <span>Out <strong id="metaSize">—</strong></span>
           </div>
         </div>
         <div class="stage-controls">
@@ -1304,6 +1391,8 @@
         <div class="canvas-frame" id="canvasStage">
           <canvas id="outputCanvas"></canvas>
           <canvas id="originalOverlay"></canvas>
+          <span class="compare-tag left">Original</span>
+          <span class="compare-tag right">Pixlfied</span>
           <div class="compare-line" id="compareDivider">
             <div class="compare-knob" aria-hidden="true">⇄</div>
           </div>
@@ -1319,7 +1408,13 @@
   </main>
 
   <footer>
-    <span class="footer-credit">MIT, 2026. Aazim Quadiri</span>
+    <div class="footer-left">
+      <div class="footer-glyph" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span class="footer-badge">MIT</span>
+      <span class="footer-credit">© 2026 Aazim Quadiri</span>
+    </div>
     <span class="footer-note">Processed locally · Zero uploads</span>
   </footer>
 
@@ -1355,7 +1450,6 @@ const state = {
   sourceName: '',
   ...DEFAULTS,
   lastPalette: [],
-  autoUpdate: true,
   compareMode: 'off',
   splitPos: 50,
   isConverting: false,
@@ -1368,13 +1462,10 @@ const dropZone = document.getElementById('dropZone');
 const sourceCard = document.getElementById('sourceCard');
 const thumbPreview = document.getElementById('thumbPreview');
 const sourceNameEl = document.getElementById('sourceName');
-const sourceDimsEl = document.getElementById('sourceDims');
 const clearSourceBtn = document.getElementById('clearSourceBtn');
 
-const convertBtn = document.getElementById('convertBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 const downloadScaledBtn = document.getElementById('downloadScaledBtn');
-const copyBtn = document.getElementById('copyBtn');
 
 const canvasStage = document.getElementById('canvasStage');
 const outputCanvas = document.getElementById('outputCanvas');
@@ -1393,7 +1484,6 @@ const toastEl = document.getElementById('toast');
 const compareOffBtn = document.getElementById('compareOffBtn');
 const compareSplitBtn = document.getElementById('compareSplitBtn');
 const peekOriginalBtn = document.getElementById('peekOriginalBtn');
-const autoUpdateToggle = document.getElementById('autoUpdateToggle');
 
 const wctx = workCanvas.getContext('2d', { willReadFrequently: true });
 const octx = outputCanvas.getContext('2d');
@@ -1411,7 +1501,7 @@ function showToast(msg) {
 // --- Debounced auto-convert ---
 let autoTimer = null;
 function scheduleAutoConvert() {
-  if (!state.autoUpdate || !state.sourceImage) return;
+  if (!state.sourceImage) return;
   clearTimeout(autoTimer);
   autoTimer = setTimeout(() => convert().catch(console.error), 140);
 }
@@ -1492,11 +1582,6 @@ document.querySelectorAll('[data-dither]').forEach(btn => {
   });
 });
 
-autoUpdateToggle.addEventListener('change', e => {
-  state.autoUpdate = e.target.checked;
-  if (state.autoUpdate && state.sourceImage) scheduleAutoConvert();
-});
-
 // --- Presets ---
 function clearActivePreset() {
   document.querySelectorAll('[data-preset]').forEach(p => {
@@ -1534,9 +1619,6 @@ document.addEventListener('keydown', e => {
     e.preventDefault();
     state.compareMode = 'peek';
     updateCompareView();
-  } else if (e.key === 'Enter') {
-    e.preventDefault();
-    convert().catch(console.error);
   }
 });
 
@@ -1553,9 +1635,7 @@ function setSourceImage(img, name = 'image.png', dataUrl = null) {
   state.sourceName = name;
   thumbPreview.src = dataUrl || img.src;
   sourceNameEl.textContent = name;
-  sourceDimsEl.textContent = `${img.width} × ${img.height}`;
   sourceCard.classList.add('visible');
-  convertBtn.disabled = false;
   placeholder.style.display = 'none';
   document.body.classList.add('has-image');
   convert().catch(console.error);
@@ -1585,10 +1665,8 @@ function clearSource() {
   document.getElementById('metaGrid').textContent = '—';
   document.getElementById('metaColors').textContent = '—';
   document.getElementById('metaSize').textContent = '—';
-  convertBtn.disabled = true;
   downloadBtn.disabled = true;
   downloadScaledBtn.disabled = true;
-  copyBtn.disabled = true;
   setToolbarEnabled(false);
   fileInput.value = '';
 }
@@ -1841,8 +1919,6 @@ async function convert() {
   }
 
   state.isConverting = true;
-  convertBtn.disabled = true;
-  convertBtn.textContent = 'Forging…';
 
   try {
     setProgress(12);
@@ -2012,12 +2088,9 @@ async function convert() {
 
     downloadBtn.disabled = false;
     downloadScaledBtn.disabled = false;
-    copyBtn.disabled = false;
     setToolbarEnabled(true);
   } finally {
     state.isConverting = false;
-    convertBtn.disabled = !state.sourceImage;
-    convertBtn.textContent = 'Forge';
     if (state.pendingConvert) {
       state.pendingConvert = false;
       convert().catch(console.error);
@@ -2119,8 +2192,6 @@ peekOriginalBtn.addEventListener('click', () => {
 });
 
 // --- Export ---
-convertBtn.addEventListener('click', () => convert().catch(console.error));
-
 downloadBtn.addEventListener('click', () => {
   const a = document.createElement('a');
   a.download = 'pixelart.png';
@@ -2140,17 +2211,6 @@ downloadScaledBtn.addEventListener('click', () => {
   a.download = 'pixelart_4x.png';
   a.href = sc.toDataURL('image/png');
   a.click();
-});
-
-copyBtn.addEventListener('click', () => {
-  outputCanvas.toBlob(async blob => {
-    try {
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      showToast('Copied to clipboard');
-    } catch {
-      showToast('Copy blocked by browser');
-    }
-  }, 'image/png');
 });
 
 // --- Page-wide drag & drop ---
