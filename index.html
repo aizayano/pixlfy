@@ -110,12 +110,11 @@
   }
 
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     display: block;
     object-fit: contain;
     flex-shrink: 0;
-    image-rendering: pixelated;
   }
 
   .brand-note {
@@ -635,7 +634,7 @@
   .abstract-art {
     display: block;
     flex-shrink: 0;
-    margin: 0 auto 18px;
+    margin: 0 auto calc(var(--cell, 6px) * 3);
   }
 
   .empty-title {
@@ -643,13 +642,19 @@
     font-weight: 500;
     letter-spacing: 0;
     color: #f4f0e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .empty-sub {
-    margin-top: 6px;
+    margin-top: var(--cell, 6px);
     font-size: 13px;
     line-height: 1.45;
     color: rgba(255, 255, 255, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .empty-actions {
@@ -658,8 +663,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin-top: 16px;
+    gap: calc(var(--cell, 6px) * 2);
+    margin-top: calc(var(--cell, 6px) * 3);
   }
 
   .empty-primary, .empty-secondary {
@@ -667,12 +672,16 @@
     padding: 0 14px;
     font-size: 13px;
     font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
   }
 
-  .empty-primary { background: #f4f0e6; color: #14161f; border: 2px solid #14161f; box-shadow: 3px 3px 0 #000; }
+  .empty-primary { background: #f4f0e6; color: #14161f; border: 1px solid #14161f; box-shadow: var(--cell, 4px) var(--cell, 4px) 0 #000; }
   .empty-primary:hover { background: #fffaf0; }
   .empty-secondary {
-    background: transparent;
+    background: rgba(12, 14, 20, 0.75);
     color: #f4f6f8;
     border: 1px solid rgba(255, 255, 255, 0.28);
   }
@@ -1017,6 +1026,7 @@
 
     .footer-right { width: 100%; justify-content: space-between; }
     .social-link { width: 44px; height: 44px; }
+    header .social-link { width: 34px; height: 34px; }
     .toast { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   }
 
@@ -1048,7 +1058,7 @@
     .header-left, .header-right { gap: 8px; }
     .header-right { width: auto; }
     .brand { gap: 6px; }
-    .brand-mark { width: 26px; height: 26px; }
+    .brand-mark { width: 28px; height: 28px; }
     .brand h1 { font-size: 16px; }
 
     .top-actions { width: auto; display: inline-flex; }
@@ -1073,17 +1083,24 @@
   <header>
     <div class="header-left">
       <a class="brand" href="#preview">
-        <img class="brand-mark" src="pixlfy-mark.png" alt="" width="32" height="32">
+        <img class="brand-mark" src="pixlfy-mark.png" alt="" width="34" height="34">
         <h1>Pixlfy</h1>
       </a>
       <p class="brand-note">Pictures become pixels here.</p>
     </div>
     <div class="header-right">
       <span class="header-status"><i aria-hidden="true"></i>Local</span>
-      <div class="top-actions">
-        <button class="text-btn" id="sampleBtn" type="button">Sample</button>
-        <button class="text-btn" id="pasteBtn" type="button">Paste</button>
-        <button class="text-btn" id="resetBtn" type="button">Reset</button>
+      <div class="footer-links" aria-label="Social links">
+        <a class="social-link" href="https://x.com/captainfinite" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://github.com/aizayano/pixelforge" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
@@ -1108,9 +1125,9 @@
         <div class="field">
           <div class="field-head">
             <span class="field-label">Pixel size</span>
-            <span class="field-val" id="pixelSizeVal">10px</span>
+            <span class="field-val" id="pixelSizeVal">12px</span>
           </div>
-          <input type="range" id="pixelSize" min="3" max="24" value="10" step="1" aria-label="Pixel size">
+          <input type="range" id="pixelSize" min="4" max="64" value="12" step="1" aria-label="Pixel size">
         </div>
 
         <div class="field">
@@ -1260,21 +1277,7 @@
 
   <footer>
     <span class="footer-credit">MIT, 2026. Aazim Quadiri</span>
-    <div class="footer-right">
-      <span class="footer-note">Stays on this device</span>
-      <div class="footer-links">
-        <a class="social-link" href="https://x.com/captainfinite" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
-        <a class="social-link" href="https://github.com/aizayano/pixelforge" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-          </svg>
-        </a>
-      </div>
-    </div>
+    <span class="footer-note">Processed locally · Zero uploads</span>
   </footer>
 
 </div>
@@ -1288,7 +1291,7 @@
 // ============================================================
 
 const DEFAULTS = {
-  pixelSize: 10,
+  pixelSize: 12,
   outputRes: 832,
   colorDepth: 128,
   contrast: 140,
@@ -1461,14 +1464,6 @@ document.querySelectorAll('[data-preset]').forEach(btn => {
   });
 });
 
-document.getElementById('resetBtn').addEventListener('click', () => {
-  Object.assign(state, DEFAULTS);
-  syncControlsFromState();
-  clearActivePreset();
-  if (state.sourceImage) convert().catch(console.error);
-  showToast('Reset to defaults');
-});
-
 // --- File & Image Loading ---
 function setSourceImage(img, name = 'image.png', dataUrl = null) {
   state.sourceImage = img;
@@ -1583,7 +1578,6 @@ function loadSampleArtwork() {
   img.src = url;
 }
 
-document.getElementById('sampleBtn').addEventListener('click', loadSampleArtwork);
 document.getElementById('placeholderSampleBtn').addEventListener('click', loadSampleArtwork);
 document.getElementById('placeholderBrowseBtn').addEventListener('click', () => fileInput.click());
 
@@ -1600,24 +1594,6 @@ document.addEventListener('paste', e => {
       }
       break;
     }
-  }
-});
-
-document.getElementById('pasteBtn').addEventListener('click', async () => {
-  try {
-    const items = await navigator.clipboard.read();
-    for (const item of items) {
-      const imgType = item.types.find(t => t.startsWith('image/'));
-      if (imgType) {
-        const blob = await item.getType(imgType);
-        loadFile(new File([blob], 'pasted.png', { type: imgType }));
-        showToast('Pasted image');
-        return;
-      }
-    }
-    showToast('No image in clipboard');
-  } catch {
-    showToast('Use Ctrl+V to paste');
   }
 });
 
@@ -2169,11 +2145,41 @@ function paintLogoGrid() {
   }
   stage.style.backgroundSize = `${cell}px ${cell}px`;
   canvas.style.transform = '';
+
+  const emptyEl = document.getElementById('placeholder');
+  const titleEl = emptyEl?.querySelector('.empty-title');
+  const subEl = emptyEl?.querySelector('.empty-sub');
+  const browseBtn = document.getElementById('placeholderBrowseBtn');
+  const sampleBtn = document.getElementById('placeholderSampleBtn');
+  if (emptyEl) {
+    emptyEl.style.setProperty('--cell', `${cell}px`);
+    if (titleEl) {
+      titleEl.style.height = '';
+      const th = Math.ceil(titleEl.offsetHeight / cell) * cell;
+      titleEl.style.height = `${th}px`;
+    }
+    if (subEl) {
+      subEl.style.height = '';
+      const sh = Math.ceil(subEl.offsetHeight / cell) * cell;
+      subEl.style.height = `${sh}px`;
+    }
+    const snapBtn = btn => {
+      if (!btn) return;
+      btn.style.width = '';
+      btn.style.height = '';
+      const wCells = Math.ceil(btn.offsetWidth / cell);
+      const evenW = (wCells % 2 === 0 ? wCells : wCells + 1) * cell;
+      const h = Math.ceil(42 / cell) * cell;
+      btn.style.width = `${evenW}px`;
+      btn.style.height = `${h}px`;
+    };
+    snapBtn(browseBtn);
+    snapBtn(sampleBtn);
+  }
+
   const sr = stage.getBoundingClientRect();
   const ar = canvas.getBoundingClientRect();
-  const nudgeX = -Math.round((ar.left - (sr.left + padX)) % cell);
-  const nudgeY = -Math.round((ar.top - (sr.top + padY)) % cell);
-  canvas.style.transform = `translate(${nudgeX}px, ${nudgeY}px)`;
+  stage.style.backgroundPosition = `${ar.left - sr.left}px ${ar.top - sr.top}px`;
 }
 
 logoSource.addEventListener('load', paintLogoGrid);
