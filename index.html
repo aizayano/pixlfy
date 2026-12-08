@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0c0f17">
+<meta name="theme-color" content="#050506">
 <title>Pixlfy</title>
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,14 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --field: #0c0f17;
-    --paper: #131825;
-    --ink: #eef2ff;
-    --muted: #7d89a6;
-    --line: #1e263a;
-    --line-strong: #2f3b58;
-    --well: #07090e;
-    --signal: #38bdf8;
+    --field: #050506;
+    --paper: #0c0c0f;
+    --ink: #f4f4f6;
+    --muted: #71717a;
+    --line: #1a1a20;
+    --line-strong: #2c2c35;
+    --well: #000000;
+    --signal: #f4f4f6;
+    --spark: #ff3b1d;
     --header-h: calc(56px + env(safe-area-inset-top, 0px));
     --bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
     --font: "Pixelify Sans", "Segoe UI", sans-serif;
@@ -44,11 +45,11 @@
     overflow: hidden;
   }
 
-  ::selection { background: var(--signal); color: #07090e; }
+  ::selection { background: var(--ink); color: #000000; }
 
-  * { scrollbar-width: thin; scrollbar-color: #2f3b58 transparent; }
+  * { scrollbar-width: thin; scrollbar-color: #27272e transparent; }
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-thumb { background: #2f3b58; }
+  ::-webkit-scrollbar-thumb { background: #27272e; }
   ::-webkit-scrollbar-track { background: transparent; }
 
   button, input, select { font: inherit; color: inherit; }
@@ -132,7 +133,7 @@
   .header-status i {
     width: 6px;
     height: 6px;
-    background: var(--signal);
+    background: var(--spark);
     display: block;
   }
 
@@ -222,7 +223,7 @@
     content: "";
     width: 4px;
     height: 4px;
-    background: var(--signal);
+    background: var(--spark);
     flex-shrink: 0;
   }
 
@@ -382,11 +383,11 @@
   .seg-btn.active .seg-icon { opacity: 1; }
 
   .preset-btn:last-child, .seg-btn:last-child { border-right: none; }
-  .preset-btn:hover, .seg-btn:hover { color: var(--ink); background: rgba(238, 242, 255, 0.05); }
+  .preset-btn:hover, .seg-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.04); }
   .preset-btn.active, .seg-btn.active {
-    background: #1b2234;
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--signal), inset 0 -2px 0 var(--signal);
+    background: var(--ink);
+    color: #000000;
+    box-shadow: inset 0 -2px 0 var(--spark);
   }
 
   .field { margin-bottom: 13px; }
@@ -437,8 +438,8 @@
   }
 
   input[type="range"]::-webkit-slider-thumb:hover {
-    background: var(--signal);
-    outline-color: var(--signal);
+    background: var(--spark);
+    outline-color: var(--spark);
   }
 
   input[type="range"]::-moz-range-track {
@@ -490,18 +491,18 @@
     min-height: 40px;
     background: var(--ink);
     border: 1px solid var(--ink);
-    box-shadow: 3px 3px 0 #040508;
-    color: #07090e;
+    box-shadow: 3px 3px 0 #1f1f26;
+    color: #000000;
     font-family: var(--mono);
     font-size: 12px;
     font-weight: 500;
     transition: transform 0.1s, box-shadow 0.1s, background 0.12s;
   }
 
-  .btn-primary-export:hover:not(:disabled) { background: #fffaf0; }
+  .btn-primary-export:hover:not(:disabled) { background: #ffffff; }
   .btn-primary-export:active:not(:disabled) {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 #07080c;
+    box-shadow: 1px 1px 0 #1f1f26;
   }
   .btn-primary-export:disabled {
     background: var(--paper);
@@ -608,7 +609,7 @@
 
   .hud-btn:last-child { border-right: none; }
   .hud-btn:hover:not(:disabled) { color: #fff; }
-  .hud-btn.active { background: var(--ink); color: #07090e; }
+  .hud-btn.active { background: var(--ink); color: #000000; }
   .hud-btn:disabled { opacity: 0.38; }
 
   .stage-viewport {
@@ -703,12 +704,12 @@
     white-space: nowrap;
   }
 
-  .empty-primary { background: var(--ink); color: #07090e; border: 1px solid #07090e; box-shadow: var(--cell, 4px) var(--cell, 4px) 0 #040508; }
+  .empty-primary { background: var(--ink); color: #000000; border: 1px solid #000000; box-shadow: var(--cell, 4px) var(--cell, 4px) 0 #1f1f26; }
   .empty-primary:hover { background: #ffffff; }
   .empty-secondary {
-    background: rgba(12, 14, 20, 0.75);
-    color: #f4f6f8;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
   }
   .empty-secondary:hover { border-color: #f4f6f8; }
 
@@ -769,8 +770,8 @@
     height: 28px;
     transform: translate(-50%, -50%);
     background: var(--ink);
-    color: #07090e;
-    border: 2px solid #07090e;
+    color: #000000;
+    border: 2px solid #000000;
     font-family: var(--mono);
     font-size: 12px;
     display: grid;
@@ -873,7 +874,7 @@
   }
 
   .footer-glyph span:nth-child(1) { background: var(--ink); }
-  .footer-glyph span:nth-child(4) { background: var(--signal); }
+  .footer-glyph span:nth-child(4) { background: var(--spark); }
 
   .footer-badge {
     font-family: var(--mono);
@@ -923,7 +924,7 @@
     content: "";
     width: 5px;
     height: 5px;
-    background: var(--signal);
+    background: var(--spark);
     flex-shrink: 0;
   }
 
@@ -953,8 +954,9 @@
     bottom: 68px;
     transform: translateX(-50%) translateY(8px);
     max-width: calc(100vw - 32px);
-    background: var(--signal);
-    color: #07090e;
+    background: var(--ink);
+    color: #000000;
+    border: 1px solid #000000;
     font-family: var(--mono);
     font-size: 12px;
     font-weight: 500;
