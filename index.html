@@ -47,10 +47,33 @@
 
   ::selection { background: var(--ink); color: #000000; }
 
-  * { scrollbar-width: thin; scrollbar-color: #27272e transparent; }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-thumb { background: #27272e; }
-  ::-webkit-scrollbar-track { background: transparent; }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: #2f2f38 #050506; }
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track {
+    background: repeating-linear-gradient(180deg, #15151a 0 2px, #050506 2px 6px);
+    border-left: 1px solid var(--line);
+  }
+  ::-webkit-scrollbar-track:horizontal {
+    background: repeating-linear-gradient(90deg, #15151a 0 2px, #050506 2px 6px);
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: repeating-linear-gradient(180deg, #3a3a46 0 6px, #24242c 6px 8px);
+    border: 1px solid #050506;
+  }
+  ::-webkit-scrollbar-thumb:horizontal {
+    background: repeating-linear-gradient(90deg, #3a3a46 0 6px, #24242c 6px 8px);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: repeating-linear-gradient(180deg, #f4f4f6 0 6px, #a1a1aa 6px 8px);
+  }
+  ::-webkit-scrollbar-thumb:horizontal:hover {
+    background: repeating-linear-gradient(90deg, #f4f4f6 0 6px, #a1a1aa 6px 8px);
+  }
+  ::-webkit-scrollbar-corner { background: var(--field); }
 
   button, input, select { font: inherit; color: inherit; }
   button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -121,22 +144,6 @@
     white-space: nowrap;
   }
 
-  .header-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .header-status i {
-    width: 6px;
-    height: 6px;
-    background: var(--spark);
-    display: block;
-  }
-
   .top-actions {
     display: inline-flex;
     border: 1px solid var(--line-strong);
@@ -189,13 +196,6 @@
     background: var(--field);
     border-bottom: none;
     border-top: 1px solid var(--line);
-  }
-
-  .export-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
   }
 
   .inspector-scroll .inspector-block:last-child { border-bottom: none; }
@@ -482,13 +482,6 @@
 
   select:hover, select:focus { border-color: var(--ink); }
 
-  .btn-ghost:disabled {
-    background: transparent;
-    color: var(--muted);
-    border-color: var(--line);
-    opacity: 0.45;
-  }
-
   .export-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -498,6 +491,9 @@
   .btn-primary-export,
   .btn-ghost {
     min-height: 40px;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 500;
@@ -510,31 +506,31 @@
   }
 
   .btn-primary-export {
+    border-color: var(--ink);
+  }
+
+  .btn-primary-export:hover:not(:disabled) {
     background: var(--ink);
-    border: 1px solid var(--ink);
     color: #000000;
-  }
-
-  .btn-primary-export:hover:not(:disabled) { background: #ffffff; }
-  .btn-primary-export:active:not(:disabled) { transform: translateY(1px); }
-  .btn-primary-export:disabled {
-    background: var(--paper);
-    color: var(--muted);
-    border-color: var(--line);
-    opacity: 0.55;
-  }
-
-  .btn-ghost {
-    background: var(--paper);
-    border: 1px solid var(--line-strong);
-    color: var(--ink);
   }
 
   .btn-ghost:hover:not(:disabled) {
     border-color: var(--ink);
     background: #141418;
   }
-  .btn-ghost:active:not(:disabled) { transform: translateY(1px); }
+
+  .btn-primary-export:active:not(:disabled),
+  .btn-ghost:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-primary-export:disabled,
+  .btn-ghost:disabled {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--muted);
+    opacity: 0.45;
+  }
 
   .progress-line {
     position: absolute;
@@ -956,12 +952,13 @@
     align-items: center;
     justify-content: center;
     border-right: 1px solid var(--line);
-    color: var(--muted);
+    color: var(--ink);
+    transition: background 0.12s, color 0.12s;
   }
 
   .social-link:last-child { border-right: none; }
-  .social-link:hover { color: var(--ink); background: var(--field); }
-  .social-link svg { width: 14px; height: 14px; fill: currentColor; }
+  .social-link:hover { color: #000000; background: var(--ink); }
+  .social-link svg { width: 18px; height: 18px; fill: currentColor; }
 
   .toast {
     position: fixed;
@@ -1001,8 +998,6 @@
       padding-right: 14px;
       gap: 10px;
     }
-
-    .header-status { display: none; }
 
     .text-btn {
       min-height: 40px;
@@ -1131,7 +1126,9 @@
       padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
     }
 
-    body.has-image .export-block .block-head { display: none; }
+    body.has-image .export-block .export-row {
+      max-width: none;
+    }
 
     body.has-image .export-block .btn-primary-export,
     body.has-image .export-block .btn-ghost {
@@ -1224,7 +1221,6 @@
       </a>
     </div>
     <div class="header-right">
-      <span class="header-status"><i aria-hidden="true"></i>Local</span>
       <div class="footer-links" aria-label="Social links">
         <a class="social-link" href="https://x.com/captainfinite" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1354,10 +1350,7 @@
         <div class="progress-line" id="progressBar" aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div class="block-head">
-          <span class="block-title">Export</span>
-          <span class="export-tag">PNG · 1× / 4×</span>
-        </div>
+        <span class="block-title">Export</span>
         <div class="export-row">
           <button class="btn-primary-export" id="downloadBtn" type="button" disabled>
             <svg class="seg-icon" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="4" y="1" width="2" height="5"/><rect x="2" y="4" width="2" height="2"/><rect x="6" y="4" width="2" height="2"/><rect x="1" y="8" width="8" height="1"/></svg>
@@ -1714,57 +1707,135 @@ dropZone.addEventListener('drop', e => {
   loadFile(e.dataTransfer.files[0]);
 });
 
-// --- Abstract Bauhaus/Geometric Sample Artwork ---
+// --- Sample Artworks (3 procedural scenes, random pick) ---
+const SAMPLE_SCENES = [
+  {
+    name: 'sample_sunset.png',
+    draw(ctx, w, h) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 310);
+      sky.addColorStop(0, '#0f0c29');
+      sky.addColorStop(0.45, '#5b21b6');
+      sky.addColorStop(0.78, '#ff4d6d');
+      sky.addColorStop(1, '#ffbe0b');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      for (let i = 0; i < 45; i++) {
+        const sx = (Math.sin(i * 73.1) * 0.5 + 0.5) * w;
+        const sy = (Math.cos(i * 41.7) * 0.5 + 0.5) * 165;
+        ctx.fillRect(sx, sy, i % 4 === 0 ? 2 : 1.5, i % 4 === 0 ? 2 : 1.5);
+      }
+
+      const sun = ctx.createLinearGradient(0, 100, 0, 290);
+      sun.addColorStop(0, '#fff3b0');
+      sun.addColorStop(0.55, '#ff7b00');
+      sun.addColorStop(1, '#ff0054');
+      ctx.fillStyle = sun;
+      ctx.beginPath();
+      ctx.arc(320, 210, 92, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#240046';
+      ctx.beginPath();
+      ctx.moveTo(0, 305); ctx.lineTo(120, 225); ctx.lineTo(245, 280);
+      ctx.lineTo(395, 210); ctx.lineTo(525, 275); ctx.lineTo(640, 230);
+      ctx.lineTo(640, 310); ctx.lineTo(0, 310); ctx.closePath(); ctx.fill();
+
+      const sea = ctx.createLinearGradient(0, 310, 0, h);
+      sea.addColorStop(0, '#3c096c');
+      sea.addColorStop(0.5, '#190530');
+      sea.addColorStop(1, '#070212');
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, 310, w, h - 310);
+
+      for (let y = 318; y < h; y += 11) {
+        const t = (y - 310) / (h - 310);
+        const rw = 160 * (1 - t * 0.55);
+        ctx.fillStyle = y % 22 === 0 ? '#ffbe0b' : '#ff4d6d';
+        ctx.fillRect(320 - rw / 2 + Math.sin(y) * 10, y, rw, 3);
+      }
+
+      ctx.fillStyle = '#090314';
+      ctx.beginPath();
+      ctx.moveTo(0, 345); ctx.lineTo(115, 315); ctx.lineTo(145, 355); ctx.lineTo(180, 480); ctx.lineTo(0, 480); ctx.closePath(); ctx.fill();
+      ctx.fillRect(88, 255, 16, 65);
+      ctx.fillStyle = '#fff3b0';
+      ctx.fillRect(91, 245, 10, 10);
+    },
+  },
+  {
+    name: 'sample_aurora_peaks.png',
+    draw(ctx, w, h) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 310);
+      sky.addColorStop(0, '#02050d');
+      sky.addColorStop(1, '#0b1d2c');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      const aurora = ctx.createLinearGradient(0, 40, 0, 220);
+      aurora.addColorStop(0, 'rgba(6, 214, 160, 0)');
+      aurora.addColorStop(0.4, 'rgba(6, 214, 160, 0.72)');
+      aurora.addColorStop(0.75, 'rgba(56, 189, 248, 0.55)');
+      aurora.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.fillStyle = aurora;
+      ctx.beginPath();
+      ctx.moveTo(0, 150);
+      ctx.bezierCurveTo(160, 40, 300, 190, 470, 75);
+      ctx.bezierCurveTo(540, 35, 600, 110, 640, 85);
+      ctx.lineTo(640, 220); ctx.lineTo(0, 220); ctx.closePath(); ctx.fill();
+
+      // Faceted snow peaks
+      const peaks = [
+        [0, 315, 150, 145, 310, 315],
+        [180, 315, 355, 115, 530, 315],
+        [410, 315, 560, 160, 640, 250],
+      ];
+      peaks.forEach(([x1, y1, px, py, x2, y2]) => {
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(px, py); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 36, py + 48); ctx.lineTo(px, py + 36); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 42, py + 52); ctx.lineTo(px, py + 36); ctx.closePath(); ctx.fill();
+      });
+
+      // Pine ridge
+      ctx.fillStyle = '#07111a';
+      ctx.fillRect(0, 310, w, 170);
+      for (let x = 10; x < w; x += 22) {
+        const th = 28 + (Math.abs(Math.sin(x)) * 22);
+        ctx.beginPath(); ctx.moveTo(x, 315); ctx.lineTo(x + 10, 315 - th); ctx.lineTo(x + 20, 315); ctx.closePath(); ctx.fill();
+      }
+
+      const lake = ctx.createLinearGradient(0, 325, 0, h);
+      lake.addColorStop(0, '#0f293a');
+      lake.addColorStop(1, '#040a12');
+      ctx.fillStyle = lake;
+      ctx.fillRect(0, 325, w, h - 325);
+
+      ctx.fillStyle = 'rgba(6, 214, 160, 0.38)';
+      for (let y = 340; y < h; y += 14) {
+        ctx.fillRect(140 + Math.sin(y) * 35, y, 220, 4);
+      }
+    },
+  },
+];
+
+let lastSampleIdx = -1;
 function loadSampleArtwork() {
+  lastSampleIdx = (lastSampleIdx + 1) % SAMPLE_SCENES.length;
+  const scene = SAMPLE_SCENES[lastSampleIdx];
+
   const c = document.createElement('canvas');
   c.width = 640;
   c.height = 480;
   const ctx = c.getContext('2d');
-
-  const bg = ctx.createLinearGradient(0, 0, 640, 480);
-  bg.addColorStop(0, '#14141c');
-  bg.addColorStop(1, '#261729');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 640, 480);
-
-  // Sun disc
-  const sun = ctx.createLinearGradient(0, 90, 0, 310);
-  sun.addColorStop(0, '#ff9f43');
-  sun.addColorStop(1, '#ff3b1d');
-  ctx.fillStyle = sun;
-  ctx.beginPath();
-  ctx.arc(320, 210, 110, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Architectural ridges
-  ctx.fillStyle = '#1b1624';
-  ctx.beginPath();
-  ctx.moveTo(0, 340);
-  ctx.lineTo(140, 220);
-  ctx.lineTo(270, 300);
-  ctx.lineTo(410, 195);
-  ctx.lineTo(540, 285);
-  ctx.lineTo(640, 230);
-  ctx.lineTo(640, 480);
-  ctx.lineTo(0, 480);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.fillStyle = '#0d0d12';
-  ctx.beginPath();
-  ctx.moveTo(0, 390);
-  ctx.lineTo(190, 290);
-  ctx.lineTo(350, 360);
-  ctx.lineTo(510, 270);
-  ctx.lineTo(640, 350);
-  ctx.lineTo(640, 480);
-  ctx.lineTo(0, 480);
-  ctx.closePath();
-  ctx.fill();
+  scene.draw(ctx, c.width, c.height);
 
   const url = c.toDataURL('image/png');
   const img = new Image();
-  img.onload = () => setSourceImage(img, 'sample_monolith.png', url);
+  img.onload = () => setSourceImage(img, scene.name, url);
   img.src = url;
 }
 
