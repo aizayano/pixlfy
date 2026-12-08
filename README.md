@@ -33,4 +33,4 @@ npx serve .
 ## Links
 
 - X: [@captainfinite](https://x.com/captainfinite)
-- GitHub: [aizayano/pixelforge](https://github.com/aizayano/pixelforge)
+- GitHub: [aizayano/pixlfy](https://github.com/aizayano/pixlfy)

@@ -8,20 +8,21 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --field: #14161f;
-    --paper: #1c2130;
+    --field: #12141c;
+    --paper: #181c28;
     --ink: #f4f0e6;
-    --muted: #9aa3b8;
-    --line: #2c3348;
-    --line-strong: #46506a;
-    --well: #0c0e14;
+    --muted: #8b94ab;
+    --line: #232838;
+    --line-strong: #39425a;
+    --well: #0b0d13;
     --signal: #ff5a36;
     --header-h: calc(56px + env(safe-area-inset-top, 0px));
     --bar-h: calc(110px + env(safe-area-inset-bottom, 0px));
     --font: "Pixelify Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -199,13 +200,47 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .block-title {
-    display: block;
+  .block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 12px;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0;
   }
+
+  .block-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .block-head .block-title { margin-bottom: 0; }
+
+  .block-title::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: var(--signal);
+    flex-shrink: 0;
+  }
+
+  .mini-reset {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 4px;
+    transition: color 0.12s;
+  }
+
+  .mini-reset:hover { color: var(--ink); }
 
   .drop-zone {
     position: relative;
@@ -306,34 +341,41 @@
   .seg,
   .hud-seg,
   .footer-links {
-    border-width: 2px;
+    border-width: 1px;
   }
 
   .preset-grid, .seg {
     display: grid;
-    border: 2px solid var(--line-strong);
+    border: 1px solid var(--line-strong);
     background: var(--paper);
   }
 
   .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg.seg-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
   .preset-btn, .seg-btn {
     background: transparent;
     border: none;
     border-right: 1px solid var(--line);
     color: var(--muted);
-    font-size: 13px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 500;
-    min-height: 40px;
-    padding: 8px 4px;
+    min-height: 36px;
+    padding: 6px 4px;
+    transition: color 0.12s, background 0.12s;
   }
 
   .preset-btn:last-child, .seg-btn:last-child { border-right: none; }
   .preset-btn:hover, .seg-btn:hover { color: var(--ink); background: var(--field); }
-  .preset-btn.active, .seg-btn.active { background: var(--ink); color: #14161f; }
+  .preset-btn.active, .seg-btn.active {
+    background: var(--ink);
+    color: #12141c;
+    box-shadow: inset 0 -2px 0 var(--signal);
+  }
 
-  .field { margin-bottom: 14px; }
+  .field { margin-bottom: 13px; }
   .field:last-child { margin-bottom: 0; }
 
   .field-head {
@@ -344,10 +386,11 @@
     margin-bottom: 2px;
   }
 
-  .field-label { font-size: 14px; color: var(--muted); }
+  .field-label { font-size: 13px; color: var(--muted); }
 
   .field-val {
-    font-size: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
@@ -356,7 +399,7 @@
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 28px;
+    height: 26px;
     background: transparent;
     cursor: pointer;
     --pct: 40%;
@@ -369,9 +412,9 @@
 
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    margin-top: -7px;
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
     background: var(--ink);
     border: none;
   }
@@ -385,8 +428,8 @@
   }
 
   input[type="range"]::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
+    width: 12px;
+    height: 12px;
     border: none;
     border-radius: 0;
     background: var(--ink);
@@ -490,11 +533,12 @@
   }
 
   .btn-ghost {
-    min-height: 40px;
+    min-height: 38px;
     background: var(--paper);
-    border: 2px solid var(--line-strong);
+    border: 1px solid var(--line-strong);
     color: var(--ink);
-    font-size: 15px;
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 500;
   }
 
@@ -519,8 +563,7 @@
     background: var(--well);
     color: #f4f0e6;
     color-scheme: dark;
-    border: 2px solid #2a3144;
-    box-shadow: 6px 6px 0 #07080c;
+    border: 1px solid var(--line-strong);
   }
 
   .stage-lead {
@@ -549,7 +592,8 @@
     flex-wrap: wrap;
     gap: 6px 14px;
     color: rgba(255, 255, 255, 0.46);
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -567,17 +611,18 @@
 
   .hud-seg {
     display: inline-flex;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--line-strong);
   }
 
   .hud-btn {
     background: transparent;
     border: none;
-    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 1px solid var(--line);
     color: rgba(255, 255, 255, 0.62);
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
     font-weight: 500;
-    min-height: 32px;
+    min-height: 30px;
     padding: 0 10px;
   }
 
@@ -1096,7 +1141,7 @@
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
           </svg>
         </a>
-        <a class="social-link" href="https://github.com/aizayano/pixelforge" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <a class="social-link" href="https://github.com/aizayano/pixlfy" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
           </svg>
@@ -1120,7 +1165,10 @@
       </div>
 
       <div class="inspector-block">
-        <span class="block-title">Adjust</span>
+        <div class="block-head">
+          <span class="block-title">Adjust</span>
+          <button class="mini-reset" id="resetBtn" type="button" title="Reset parameters">Reset</button>
+        </div>
 
         <div class="field">
           <div class="field-head">
@@ -1181,12 +1229,12 @@
           <div class="field-head">
             <span class="field-label">Shape</span>
           </div>
-          <select id="styleSelect" aria-label="Shape">
-            <option value="classic">Square</option>
-            <option value="grid" selected>Grid</option>
-            <option value="rounded">Rounded</option>
-            <option value="circles">Circles</option>
-          </select>
+          <div class="seg seg-4" role="group" aria-label="Shape">
+            <button class="seg-btn" type="button" data-style="classic" aria-pressed="false">Square</button>
+            <button class="seg-btn active" type="button" data-style="grid" aria-pressed="true">Grid</button>
+            <button class="seg-btn" type="button" data-style="rounded" aria-pressed="false">Round</button>
+            <button class="seg-btn" type="button" data-style="circles" aria-pressed="false">Dots</button>
+          </div>
         </div>
       </div>
       </div>
@@ -1398,7 +1446,11 @@ function syncControlsFromState() {
     lbl.textContent = fmt(state[key]);
     paintRange(el);
   });
-  document.getElementById('styleSelect').value = state.style;
+  document.querySelectorAll('[data-style]').forEach(btn => {
+    const on = btn.dataset.style === state.style;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   document.querySelectorAll('[data-dither]').forEach(btn => {
     const on = btn.dataset.dither === state.dither;
     btn.classList.toggle('active', on);
@@ -1418,10 +1470,18 @@ rangeConfigs.forEach(({ id, key, display, fmt }) => {
   });
 });
 
-document.getElementById('styleSelect').addEventListener('change', e => {
-  state.style = e.target.value;
-  clearActivePreset();
-  scheduleAutoConvert();
+document.querySelectorAll('[data-style]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-style]').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+    state.style = btn.dataset.style;
+    clearActivePreset();
+    scheduleAutoConvert();
+  });
 });
 
 document.querySelectorAll('[data-dither]').forEach(btn => {
@@ -1462,6 +1522,35 @@ document.querySelectorAll('[data-preset]').forEach(btn => {
     btn.setAttribute('aria-pressed', 'true');
     if (state.sourceImage) convert().catch(console.error);
   });
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  Object.assign(state, DEFAULTS);
+  syncControlsFromState();
+  clearActivePreset();
+  if (state.sourceImage) convert().catch(console.error);
+  showToast('Reset to defaults');
+});
+
+document.addEventListener('keydown', e => {
+  if (!state.sourceImage) return;
+  const tag = document.activeElement?.tagName;
+  if (tag === 'INPUT' || tag === 'BUTTON' || tag === 'SELECT') return;
+  if (e.code === 'Space' && !e.repeat) {
+    e.preventDefault();
+    state.compareMode = 'peek';
+    updateCompareView();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    convert().catch(console.error);
+  }
+});
+
+document.addEventListener('keyup', e => {
+  if (e.code === 'Space' && state.compareMode === 'peek') {
+    state.compareMode = 'off';
+    updateCompareView();
+  }
 });
 
 // --- File & Image Loading ---
