@@ -1,4 +1,4 @@
-# PixelForge
+# Pixlfy
 
 A pure client-side pixel art studio that converts any image into pixel art directly in your browser—no servers, no uploads, and zero dependencies.
 
