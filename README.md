@@ -1,4 +1,4 @@
-# Pixlfy
+# Pixlu
 
 A pure client-side pixel art studio that converts any image into pixel art directly in your browser—no servers, no uploads, and zero dependencies.
 
@@ -33,4 +33,4 @@ npx serve .
 ## Links
 
 - X: [@captainfinite](https://x.com/captainfinite)
-- GitHub: [aizayano/pixlfy](https://github.com/aizayano/pixlfy)
+- GitHub: [aizayano/pixlu](https://github.com/aizayano/pixlu)
