@@ -1286,11 +1286,6 @@
             <button class="hud-btn" id="compareSplitBtn" type="button" disabled aria-pressed="false">Split</button>
             <button class="hud-btn" id="peekOriginalBtn" type="button" disabled aria-pressed="false">Original</button>
           </div>
-          <div class="hud-seg" role="group" aria-label="Zoom">
-            <button class="hud-btn active" type="button" data-zoom="fit" disabled aria-pressed="true">Fit</button>
-            <button class="hud-btn" type="button" data-zoom="1" disabled aria-pressed="false">1×</button>
-            <button class="hud-btn" type="button" data-zoom="2" disabled aria-pressed="false">2×</button>
-          </div>
         </div>
       </div>
 
@@ -1363,7 +1358,6 @@ const state = {
   autoUpdate: true,
   compareMode: 'off',
   splitPos: 50,
-  zoom: 'fit',
   isConverting: false,
   pendingConvert: false,
 };
@@ -1990,7 +1984,6 @@ async function convert() {
     placeholder.style.display = 'none';
     document.body.classList.add('has-image');
     canvasStage.classList.add('visible');
-    applyZoom();
     updateCompareView();
 
     document.getElementById('metaGrid').textContent = `${gridW}×${gridH}`;
@@ -2058,7 +2051,6 @@ function setToolbarEnabled(enabled) {
   compareOffBtn.disabled = !enabled;
   compareSplitBtn.disabled = !enabled;
   peekOriginalBtn.disabled = !enabled;
-  document.querySelectorAll('[data-zoom]').forEach(b => b.disabled = !enabled);
 }
 
 function updateCompareView() {
@@ -2124,34 +2116,6 @@ canvasStage.addEventListener('pointercancel', stopSplitDrag);
 peekOriginalBtn.addEventListener('click', () => {
   state.compareMode = state.compareMode === 'peek' ? 'off' : 'peek';
   updateCompareView();
-});
-
-function applyZoom() {
-  if (!outputCanvas.width) return;
-  if (state.zoom === 'fit') {
-    outputCanvas.style.width = '';
-    outputCanvas.style.height = '';
-    outputCanvas.style.maxWidth = '';
-    outputCanvas.style.maxHeight = '';
-  } else {
-    const scale = parseFloat(state.zoom);
-    outputCanvas.style.maxWidth = 'none';
-    outputCanvas.style.maxHeight = 'none';
-    outputCanvas.style.width = `${outputCanvas.width * scale}px`;
-    outputCanvas.style.height = `${outputCanvas.height * scale}px`;
-  }
-}
-
-document.querySelectorAll('[data-zoom]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-zoom]').forEach(b => {
-      const on = b === btn;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    state.zoom = btn.dataset.zoom;
-    applyZoom();
-  });
 });
 
 // --- Export ---
