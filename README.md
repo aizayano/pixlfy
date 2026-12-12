@@ -1,6 +1,15 @@
 # Pixlu
 
+[![Live Demo](https://img.shields.io/badge/demo-live-ff3b1d?style=flat-square)](https://aizayano.github.io/pixlu/)
+[![Follow @captainfinite](https://img.shields.io/badge/X-%40captainfinite-050506?style=flat-square&logo=x)](https://x.com/captainfinite)
+[![GitHub stars](https://img.shields.io/github/stars/aizayano/pixlu?style=flat-square&color=f4f4f6)](https://github.com/aizayano/pixlu/stargazers)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1a1a20?style=flat-square)](LICENSE)
+
 A pure client-side pixel art studio that converts any image into pixel art directly in your browser—no servers, no uploads, and zero dependencies.
+
+**[Try Pixlu Live](https://aizayano.github.io/pixlu/)** · If you like Pixlu, please **★ Star** this repo!
+
+![Pixlu — Browser Pixel Art Studio](og-image.png)
 
 ## Features
 
