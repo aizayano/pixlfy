@@ -9,7 +9,7 @@ A pure client-side pixel art studio that converts any image into pixel art direc
 
 **[Try Pixlu Live](https://aizayano.github.io/pixlu/)** · If you like Pixlu, please **★ Star** this repo!
 
-![Pixlu — Browser Pixel Art Studio](og-image.png)
+[![Pixlu — Browser Pixel Art Studio](og-image.png)](https://aizayano.github.io/pixlu/)
 
 ## Features
 
@@ -34,6 +34,12 @@ Open `index.html` in any modern web browser, or serve the folder locally:
 ```bash
 npx serve .
 ```
+
+## Privacy & FAQ
+
+- **Are my images uploaded anywhere?** No. All resizing, K-means quantization, dithering, and PNG exports run 100% locally in your browser via HTML5 Canvas.
+- **Do you track users or use cookies?** No cookies or personal tracking. Basic, aggregate page-view counts are measured with cookie-free Cloudflare Web Analytics.
+- **Can I run it offline?** Yes—clone the repo and open `index.html` directly in your browser.
 
 ## License
 
